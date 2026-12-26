@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "PiP Toggle",
+  "description": "Send the video you are watching to Picture in Picture, on any site including Prime Video.",
+  "version": "1.0",
+  "icons": {
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png",
+    "256": "images/icon-256.png",
+    "512": "images/icon-512.png",
+    "1024": "images/icon-1024.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Toggle Picture in Picture (⌥P)",
+    "default_icon": "images/toolbar.svg"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"]
+}

@@ -1,0 +1,5 @@
+<!doctype html><title>simple</title><body style="margin:0"><video id="player" src="/clip.mp4" autoplay loop muted style="display:block;width:400px"></video>
+<input id="field" style="display:block;margin-top:20px">
+<script>
+if (parent !== window) player.addEventListener("webkitpresentationmodechanged", () => parent.postMessage(player.webkitPresentationMode, "*"));
+</script>
